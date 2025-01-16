@@ -1,2 +1,2 @@
 # Auto.java
-Auto.java is the file for giving the robot commands for it to carry out in autonomous. Currently, there are no commands listed. 
+Auto.java is the file for giving the robot commands for it to carry out in autonomous. Currently, we have one unused command set up. This command is currently unused, as we will be setting up our robot to utilize [PathPlanner](pathplanner.dev)
