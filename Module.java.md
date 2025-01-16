@@ -10,28 +10,39 @@ This function serves as the constructor and sets the variables initialized earli
 
 - `mDriveMotor` - The drive motor used for this module.
 - `mTurnMotor` - The turning motor used for this module. 
-- `mDriveMotor.setInverted(pDriveReversed)` - Determines if the drive motor used in this module should be inverted (reversed) 
-- `mTurnMotor.setInverted(pTurnReversed)` - Determines if the turning motor used in this module should be inverted (reversed)
-
-- `mDriveMotorSim` - Creates a new flywheel simulation for the drive motors with a velocity system containing the `Constants.Mechanical.kVoltSecondPerRadian`, and the `Constants.Mechanical.kVoltSecondsSquaredPerRadian`. It also uses the `Constants.Mechanical.kDriveGearBox`, and the `Constants.Mechanical.kDriveMotorGearRatio`. 
-- `mTurnMotorSim` - Creates a new flywheel simulation for the turning motors with a velocity system containing the `Constants.Mechanical.kVoltSecondPerRadian`, and the `Constants.Mechanical.kVoltSecondsSquaredPerRadian`. It also uses the `Constants.Mechanical.kTurnGearBox`, and the `Constants.Mechanical.kTurningMotorGearRatio`. 
+- `mDriveMotor.setNeutralMode(NeutralModeValue.Brake)` - Configures the robot to fully brake whenever output is neutral or disabled. 
 
 
-Note: The last two variables are created solely for the simulation, which does not work in the current program. If you would like to see our simulation, use [this](https://github.com/Ronin-the-Barbarian/9428CashewChickens-Sim) instead. We create flywheel simulations because there is no perfect swerve simulation out there, so flywheels are the next best thing. I wouldn't fully trust this for creating autonomous pathing over your real robot. 
 
-- `driveDistance` - The distance the robot has driven, initially set to 0.
-- `turnDistance` - The distance the robot has turned, initially set to 0.
+
+
+
+
+
 
 - `absoluteEncoder` - The absolute encoder used for this module. 
 - `absoluteEncoderReversed` - Determines if the absolute encoder is reversed for this module. 
 - `absoluteEncoderOffset` - Determines the offset for this absolute encoder.
 - `turningPID` - Creates a new PID controller for the turning motor with the kp value set to 0.05, the ki value set to 0, and the kd value set to 0. The PID controller is a feedback system for the RobotController. It takes the current power value for the turning motor, and the desired power value, and calculates the next output value for the controller.
 - `turningPID.enableContinuousInput` - Enables continuous input on the turning PId controller between negative PI and positive PI. This minimizes the rotations to 180 degrees. 
-- `drivingPID` - Creates a new PID controller for the driving motor with the kp set to 1, the ki set to 1, and the kd set to 1. 
-- `currentState` - A new swerve module state consisting of the max angular speed in radians per second, and a new Rotation2D of the current angle in radians. 
 
-## `public double getAbsoluteEncoderRad()`
-This function gets the angle of the absolute encoder in radians. 
-It does this by taking the value of the supply voltage of the absolute encoder and dividing that by the five volt voltage. This returns the percentage of the rotation. We then take that and multiply that by 2, then by PI, which converts it to radians. Then we minus that angle by the absolute encoder offset, and multiply it by -1 if the absolute encoder is reversed. 
+- `currentSpeeds` - Gets the current speeds of the swerve module. This consists of the xSpeed, ySpeed, and turningSpeed. 
+
+- `PathPlannerLogging.setLogActivePathCallback((poses)...` - Takes the path from PathPlanner and applies it in the code. 
+- `field = new Field2d()` - Creates a new field object
+- `SmartDashboard.putData("Field,field)` - Puts the field object on the Smart Dashboard, for easy visual reference. 
+
+## `public double getState()`
+This function returns all positional data for the robot. All it does is call the `currentSpeeds` variable we set earlier.
+
 ## `public SwerveModulePosition getPosition()`
 This function returns all possible data about the current position of the robot as a SwerveModulePosition. It returns the `driveDistance` and the `turnDistance` (as a Rotation2D).
+
+## `public void setDesiredState(SwerveModuleState pNewState)` 
+This function essentially moves each swerve module on the robot. It will only run if it is not currently actively resetting. It also checks to see if the new speed is below 0.001, and if it is, it stops the module and ends the function.
+
+The function first optimizes the angle, allowing the robot to stop from making unnecessary turns. For example, instead of turning 270 degrees to the left, it will turn 90 degrees to the right, achieving the same position.
+
+Then we set the power to the motors. For the drive motors, we use the new speeds passed into the function, multiplied by the cosine of the turning PID error. We then divide that by the theoretical max speed (M/S) and multiply all that by 3, giving it a speed boost. 
+
+For the turning motors, we use the turningPID calculate function, and the Current and New angles of the robot in radians to calculate a speed. Then, we multiply it by the theoretical max speed, and then again by 2. 
