@@ -29,7 +29,7 @@ It calls all related functions based on the current mode selected (Autonomous, T
 `teleopInit()` is called when the robot enters TeleOp mode. It's job is to make sure autonomous is disabled before entering TeleOp.
 
 ## **`teleopPeriodic()`**
-`teleopPeriodic()` is called when the robot enters TeleOp mode. It's calls commands (currently none) during TeleOp mode.
+`teleopPeriodic()` is called when the robot enters TeleOp mode. It's calls commands during TeleOp mode. Currently, it is simply set to output if the robot is in "FastMode", "SlowMode", or "NormalMode" onto the SmartDashboard for purely visual reference.
 
 ## **`testInit()`**
 `testInit()` is called when the robot enters Test mode. Test mode is used to test commands without fully going into Autonomous Mode or TeleOp mode. Currently it is just set to cancel all other running commands.
