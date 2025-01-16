@@ -10,7 +10,7 @@ This class states if the driving and turning motors and encoders (and the drive 
 
 ## `class Mechanical`
 This class contains many variables essential for the calculations of the swerve drivetrain.
-- `kWheelRadius` - Each wheel's radius (in meters)
+- `kWheelRadiusMeters` - Each wheel's radius (in meters)
 - `kWheelDiameterMeters` - Each wheel's diameter (in meters)
 - `kDriveMotorGearRatio` - Each drive motors Gear Ratio, or how much the speed of the wheel is multiplied compared to the speed of the motor. 
 - `kTurningMotorGearRatio` - Each turning motors Gear Ratio, the same as above. 
@@ -35,7 +35,7 @@ This class contains many variables essential for the calculations of the swerve 
 - `kFL/BL/FR/BRDriveAbsoluteEncoderOffsetRad` - Each drive encoder offset in radians. 
 - `kModulePositions` - Each swerve module's (the module on each corner of the robot containing the drive motor, drive encoder, and the turning motor) position on the robot. Contained as a `Translation2d`.
 - `kDriveKinematics` - Caculates the kinematics for the swerve drivetrain. Uses the `kModulePositions` from above. 
-- `kDeadzone` - The deadzone for the controller. 
+- `kDeadzone` - The radius (out of 1) from the center part of the joystick in which the x and/or y value will get zero'd out. Helps drifting controllers. 
 - `kPhysicalMaxSpeedMetersPerSecond` - The physical max speed the robot can go in meters per second.
 - `kPhysicalMaxAngularSpeedRadiansPerSecond` - The physical max angular speed the robot can turn in radians per second. 
 - `kTeleDriveMaxSpeedMetersPerSecond` - The max speed per second the robot is allowed to go in TeleDrive, in meters per second. It is the physical max speed divided by 4.
@@ -46,7 +46,10 @@ This class contains many variables essential for the calculations of the swerve 
 ## `class Controllers`
 This class contains variables relating to controllers, including button ports, and assigning what controllers can be used. 
 
-- The first 6 variables assign ports for the joysticks and triggers. 
-- The second six assign ports for buttons and bumpers.
+The class is split up into two sections, for the two drone controllers we have. These are `class Normal` and `class Drone`. 
 
-- `class XBox` - This class assigns variables to the controller button inputs, for easier use throughout the rest of the program. 
+The two classes are virtually the same. For each:
+- The first 4 variables assign the ports for the joysicks
+- The next 2 assign the variables for the dials (if applicable)
+- The next 8 assign the ports for the switches
+- The final 2 assign the ports for the buttons
