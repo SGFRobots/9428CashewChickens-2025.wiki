@@ -1,8 +1,8 @@
 # SwerveJoystick.java
 SwerveJoystick is the command that translates input received by any connected controller and turns it into output for the swerve drivetrain. 
 
-## THIS FILE IS VOLATILE - This file could change at any time, and thus might not be up to date. If you need an explanation, contact us at sgfrobots@gmail.com.
-Last edited 1/16/25
+## THIS FILE IS VOLATILE - This file could change at any time, and thus might not be up to date. If you need an explanation, contact us at sgfrobots@gmail.com
+
 
 # `class SwerveJoystick`
 ## `public SwerveJoystick`
