@@ -46,3 +46,20 @@ The function first optimizes the angle, allowing the robot to stop from making u
 Then we set the power to the motors. For the drive motors, we use the new speeds passed into the function, multiplied by the cosine of the turning PID error. We then divide that by the theoretical max speed (M/S) and multiply all that by 3, giving it a speed boost. 
 
 For the turning motors, we use the turningPID calculate function, and the Current and New angles of the robot in radians to calculate a speed. Then, we multiply it by the theoretical max speed, and then again by 2. 
+
+After all those calculations, we set the drive & turn motors to their respective new values. Finally, for telemetry, we put information relating to these modules on the SmartDashboard.
+
+## `public void speedChange()`
+This function allows us to change the speed of our robot. Using one of the switches, we can double the speed or half it at our choosing. This is done by a simple if statement.
+
+## `public double getCurrentAngleRad()`
+This uses some calculations to get the current angle of our modules in radians, rather than degrees. 
+
+## `public void driveIndividually(double speed, double rotation)`
+This allows us to test each module individually, at a set speed and rotation. This is useful for debugging, when one module might be working differently than the rest. 
+
+## `public void resetRotation()`
+This function does some calculations to reset all modules back to their 0 position. This rotates all the motors in the same direction, and sets their speeds to 0.
+
+## `public void stop()`
+This function simply sets the speed of both types of motors to 0. 
