@@ -1,5 +1,7 @@
 # Module.java
 
+## THIS FILE IS VOLATILE - This file could change at any time, and thus might not be up to date. If you need an explanation, contact us at sgfrobots@gmail.com
+
 Module.java contains all the programming for each of our swerve modules. A module is located on each corner of the robot. Each module contains two motors (turning and driving) and one CANCoder. 
 
 # `public class Module`
